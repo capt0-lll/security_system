@@ -1,18 +1,22 @@
 #include <Arduino.h>
+#include <interrupt_handlers.h>
 
-// put function declarations here:
-int myFunction(int, int);
-
-void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+void setup()
+{
+  Serial.begin(115200);
+  attach_interrupts();
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
-}
-
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+void loop()
+{
+  if (motionDetected)
+  {
+    Serial.println("Motion detected!");
+    motionDetected = false; // Reset the flag
+  }
+  if (smokeDetected)
+  {
+    Serial.println("Smoke detected!");
+    smokeDetected = false; // Reset the flag
+  }
 }
