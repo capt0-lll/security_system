@@ -29,4 +29,3 @@ private:
     uint32_t last_frame_time_ms = 0;
     uint16_t frame_interval_ms = 1000 / FRAMES_PER_SECOND;
 };
-void fuck();
