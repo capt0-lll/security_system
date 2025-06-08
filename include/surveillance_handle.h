@@ -19,10 +19,10 @@ public:
     surveillance_status_t begin();
     surveillance_status_t send_frame();
     void handle_client();
-    void start_stream();
 
 private:
    
+    void start_stream();
     WebServer server{80};
     WiFiClient client;
     bool is_streaming = false;

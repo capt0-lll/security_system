@@ -2,6 +2,7 @@
 #include "interrupt_handlers.h"
 #include "surveillance_handle.h"
 #include "WiFi.h"
+#include "secrets.h"
 
 
 surveillance_handle surveillance;
@@ -9,7 +10,7 @@ surveillance_handle surveillance;
 void setup()
 {
   Serial.begin(115200);
-  WiFi.begin("TP-LINK_A6CE", "66751175");
+  WiFi.begin(ssid, password);
   delay(1000);
   Serial.println(WiFi.localIP());
   surveillance.begin();
